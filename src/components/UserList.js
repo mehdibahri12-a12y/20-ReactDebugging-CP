@@ -1,5 +1,7 @@
 import React from 'react';
 import UserCard from './UserCard';
+// Add prop types for better debugging
+import PropTypes from 'prop-types';
 
 // BUG 8: Missing prop validation or default props
 function UserList({ users, onUserAdd }) {
@@ -45,5 +47,10 @@ function UserList({ users, onUserAdd }) {
         </div>
     );
 }
+
+UserList.propTypes = {
+  users: PropTypes.array.isRequired,
+  onUserAdd: PropTypes.func.isRequired
+};
 
 export default UserList;
