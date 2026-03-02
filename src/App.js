@@ -30,23 +30,21 @@ function App() {
   return (
     <div className="App">
       {/* BUG 4: ThemeToggle is missing required prop */}
-      <ThemeToggle />
+      <ThemeToggle
+        initialTheme="light"
+        onThemeChange={(theme) => console.log('Theme:', theme)}
+      />
+      <Counter initialValue={10} />
 
-      <header className="App-header">
-        <h1>{appTitle}</h1>
+      {/* BUG 6: UserList receives users but doesn't handle updates properly */}
+      <UserList users={users} onUserAdd={addUser} />
 
-        {/* BUG 5: Counter component has incorrect prop name */}
-        <Counter startingValue={10} />
-
-        {/* BUG 6: UserList receives users but doesn't handle updates properly */}
-        <UserList users={users} onUserAdd={addUser} />
-
-        {/* BUG 7: This button is outside UserList but tries to use the same addUser function */}
-        <button onClick={addUser} className="global-add-btn">
-          Add User Globally
-        </button>
-      </header>
-    </div>
+      {/* BUG 7: This button is outside UserList but tries to use the same addUser function */}
+      <button onClick={addUser} className="global-add-btn">
+        Add User Globally
+      </button>
+    </header>
+    </div >
   );
 }
 
