@@ -6,11 +6,11 @@ import ThemeToggle from './components/ThemeToggle';
 
 function App() {
   // BUG 2: Missing state for users array
-  const users = [
+  const [users, setUsers] = React.useState([
     { id: 1, name: "John Doe", email: "john@example.com", active: true },
     { id: 2, name: "Jane Smith", email: "jane@example.com", active: false },
     { id: 3, name: "Bob Johnson", email: "bob@example.com", active: true }
-  ];
+  ]);
 
   // BUG 3: This function tries to update users but users is not state
   const addUser = () => {
