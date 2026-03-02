@@ -1,39 +1,48 @@
 import React from 'react';
 import UserCard from './UserCard';
-// Add prop types for better debugging
 import PropTypes from 'prop-types';
 
-// BUG 8: Missing prop validation or default props
-function UserList({ users, onUserAdd }) {
-    // BUG 9: This state is declared but never updated
+function UserList({ users, onUserAdd, onUserUpdate }) {
     const [filter, setFilter] = React.useState('all');
 
+    // Function to filter users based on selected filter
     const getFilteredUsers = () => {
+        // Safely check if users exists
+        if (!users || !Array.isArray(users)) {
+            return [];
+        }
+
         if (filter === 'active') {
-            return users.filter(user => user.active === true);
+            return users.filter(user => user && user.active === true);
         } else if (filter === 'inactive') {
-            return users.filter(user => user.active === false);
+            return users.filter(user => user && user.active === false);
         }
         return users;
     };
 
-    // BUG 10: This function is defined but never called
-    const filterUsers = () => {
-        if (filter === 'active') {
-            return users.filter(user => user.active === true);
-        } else if (filter === 'inactive') {
-            return users.filter(user => user.active === false);
+    // Handle status change from UserCard
+    const handleStatusChange = (updatedUser) => {
+        if (onUserUpdate) {
+            onUserUpdate(updatedUser);
         }
-        return users;
     };
 
-    // BUG 11: Trying to access users.length but users might be undefined
+    // Get filtered users
+    const filteredUsers = getFilteredUsers();
+
+    // Safe check for users count
+    const userCount = users && Array.isArray(users) ? users.length : 0;
+
     return (
         <div className="user-list">
-            <h2>User List ({users.length} users)</h2>
+            <h2>User List {userCount > 0 ? `(${userCount} users)` : '(No users)'}</h2>
 
-            {/* BUG 12: Missing onChange handler for select */}
-            <select value={filter}>
+            {/* Filter select with onChange handler */}
+            <select
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                aria-label="Filter users by status"
+            >
                 <option value="all">All Users</option>
                 <option value="active">Active Users</option>
                 <option value="inactive">Inactive Users</option>
@@ -44,22 +53,43 @@ function UserList({ users, onUserAdd }) {
             </button>
 
             <div className="users-container">
-                {/* BUG 13: Not using filtered users */}
-                {users.map(user => (
-                    <UserCard
-                        key={user.id}
-                        user={user}
-                    // BUG 14: Missing required props
-                    />
-                ))}
+                {/* Show message if no users match filter */}
+                {filteredUsers.length === 0 ? (
+                    <p className="no-users-message">No users match the selected filter</p>
+                ) : (
+                    // Map through filtered users
+                    filteredUsers.map(user => (
+                        <UserCard
+                            key={user.id}
+                            user={user}
+                            onStatusChange={handleStatusChange}
+                        />
+                    ))
+                )}
             </div>
         </div>
     );
 }
 
+// PropTypes for better debugging and type checking
 UserList.propTypes = {
-    users: PropTypes.array.isRequired,
-    onUserAdd: PropTypes.func.isRequired
+    users: PropTypes.arrayOf(
+        PropTypes.shape({
+            id: PropTypes.number.isRequired,
+            name: PropTypes.string.isRequired,
+            email: PropTypes.string.isRequired,
+            active: PropTypes.bool.isRequired
+        })
+    ),
+    onUserAdd: PropTypes.func.isRequired,
+    onUserUpdate: PropTypes.func.isRequired
+};
+
+// Default props in case something is missing
+UserList.defaultProps = {
+    users: [],
+    onUserAdd: () => console.log('Add user function not provided'),
+    onUserUpdate: () => console.log('Update user function not provided')
 };
 
 export default UserList;
