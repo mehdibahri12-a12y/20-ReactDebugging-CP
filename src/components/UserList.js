@@ -8,6 +8,15 @@ function UserList({ users, onUserAdd }) {
     // BUG 9: This state is declared but never updated
     const [filter, setFilter] = React.useState('all');
 
+    const getFilteredUsers = () => {
+        if (filter === 'active') {
+            return users.filter(user => user.active === true);
+        } else if (filter === 'inactive') {
+            return users.filter(user => user.active === false);
+        }
+        return users;
+    };
+
     // BUG 10: This function is defined but never called
     const filterUsers = () => {
         if (filter === 'active') {
@@ -49,8 +58,8 @@ function UserList({ users, onUserAdd }) {
 }
 
 UserList.propTypes = {
-  users: PropTypes.array.isRequired,
-  onUserAdd: PropTypes.func.isRequired
+    users: PropTypes.array.isRequired,
+    onUserAdd: PropTypes.func.isRequired
 };
 
 export default UserList;
