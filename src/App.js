@@ -5,9 +5,6 @@ import Counter from './components/Counter';
 import ThemeToggle from './components/ThemeToggle';
 
 function App() {
-  // BUG 1: This state is declared but never used
-  const [appTitle, setAppTitle] = React.useState("User Dashboard");
-
   // BUG 2: Missing state for users array
   const users = [
     { id: 1, name: "John Doe", email: "john@example.com", active: true },
