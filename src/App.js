@@ -20,8 +20,7 @@ function App() {
       email: "new@example.com",
       active: false
     };
-    users.push(newUser);
-    console.log("User added:", users);
+    setUsers([...users, newUser]); // Correct! Create new array
   };
 
   return (
